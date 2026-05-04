@@ -1,0 +1,24 @@
+# Create docker image and rn container backend
+
+> docker build -t docker-course-server ./server
+
+> docker run -d --name server -e PORT=5000 -e MONGODB_URI="your_mongodb_uri" -p 5000:5000 docker-course-server
+
+# Create docker image and rn container frontend
+
+> docker build --build-arg VITE_API_URI=http://localhost:5000 -t docker-course-client ./client
+
+> docker run -d --name client -p 4173:4173 docker-course-client
+
+# Docker Compose commands
+
+> docker compose up -d --build
+
+> docker compose logs
+
+> docker compose logs server
+
+> docker compose logs client
+
+> docker compose down
+
